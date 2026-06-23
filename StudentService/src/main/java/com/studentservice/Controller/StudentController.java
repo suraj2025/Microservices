@@ -7,6 +7,7 @@ import com.studentservice.DTO.StudentCourseResponse;
 import com.studentservice.DTO.StudentRequest;
 import com.studentservice.DTO.StudentResponse;
 import com.studentservice.Service.StudentService;
+import com.studentservice.client.CourseClient;
 
 import jakarta.validation.Valid;
 
@@ -21,6 +22,12 @@ public class StudentController {
 
     private final StudentService service;
 
+
+    private final CourseClient courseClient;
+    @GetMapping("/test-lb")
+public String testLoadBalancer() {
+    return courseClient.getInstance();
+}
     @PostMapping
     public StudentResponse createStudent(
             @Valid @RequestBody StudentRequest request) {

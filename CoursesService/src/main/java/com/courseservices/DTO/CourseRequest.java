@@ -3,7 +3,7 @@ package com.courseservices.DTO;
 
 
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 import lombok.Data;
 

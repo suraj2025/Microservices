@@ -5,14 +5,16 @@ import org.springframework.web.bind.annotation.*;
 
 import com.studentservice.DTO.CourseResponse;
 
-@FeignClient(
-        name = "course-service",
-        url = "http://localhost:8082"
-)
+
+@FeignClient(name = "COURSE-SERVICES")
 public interface CourseClient {
 
     @GetMapping("/courses/{id}")
     CourseResponse getCourseById(
             @PathVariable Long id
     );
+
+
+    @GetMapping("/courses/instance")
+    String getInstance();
 }
