@@ -8,7 +8,7 @@ import com.studentservice.DTO.CourseResponse;
 
 @FeignClient(name = "COURSE-SERVICES")
 public interface CourseClient {
-
+    
     @GetMapping("/courses/{id}")
     CourseResponse getCourseById(
             @PathVariable Long id

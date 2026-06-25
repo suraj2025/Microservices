@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+
+  eureka:
+    image: service-registry
+    container_name: eureka-container
+    ports:
+      - "8761:8761"
+    networks:
+      - micro-net
+    depends_on:
+      - config-server  
+
+  course-service:
+    image: course-service
+    container_name: course-container
+    ports:
+      - "8082:8082"
+    networks:
+      - micro-net
+    depends_on:
+      - eureka
+
+  student-service:
+    image: student-service
+    container_name: student-container
+    ports:
+      - "8081:8081"
+    networks:
+      - micro-net
+    depends_on:
+      - eureka
+
+  api-gateway:
+    image: api-gateway
+    container_name: gateway-container
+    ports:
+      - "9090:9090"
+    networks:
+      - micro-net
+    depends_on:
+      - eureka
+      - course-service
+      - student-service
+  config-server:
+    image: config-server
+    container_name: config-container
+    ports:
+    - "8888:8888"
+    networks:
+    - micro-net
+networks:
+  micro-net:
+    driver: bridge
